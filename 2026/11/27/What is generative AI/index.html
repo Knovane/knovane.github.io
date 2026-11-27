@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"knovane.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="欢迎来到我们对生成式AI的探索。在这个视频中，我们将深入探讨生成式AI究竟是什么、它在底层是如何运作的，以及使这些系统成为可能的技术突破。您可能每天都在与生成式AI互动，却并不完全理解幕后发生的事情。让我们来改变这一点。 生成式AI指的是能够创造新内容而不仅仅是分析现有数据的人工智能系统。例如，传统AI可能会根据模式将电子邮件分类为垃圾邮件或非垃圾邮件，而生成式AI则可以为您撰写一封全新的电子邮件">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is Generative AI">
+<meta property="og:url" content="https://knovane.github.io/2026/11/27/What%20is%20generative%20AI/index.html">
+<meta property="og:site_name" content="我的博客">
+<meta property="og:description" content="欢迎来到我们对生成式AI的探索。在这个视频中，我们将深入探讨生成式AI究竟是什么、它在底层是如何运作的，以及使这些系统成为可能的技术突破。您可能每天都在与生成式AI互动，却并不完全理解幕后发生的事情。让我们来改变这一点。 生成式AI指的是能够创造新内容而不仅仅是分析现有数据的人工智能系统。例如，传统AI可能会根据模式将电子邮件分类为垃圾邮件或非垃圾邮件，而生成式AI则可以为您撰写一封全新的电子邮件">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-27T15:06:55.545Z">
+<meta property="article:modified_time" content="2026-11-27T15:08:16.357Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://knovane.github.io/2026/11/27/What%20is%20generative%20AI/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://knovane.github.io/2026/11/27/What%20is%20generative%20AI/","path":"2026/11/27/What is generative AI/","title":"What is Generative AI"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>What is Generative AI | 我的博客</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+<style>
+  .site-meta .brand { display: none !important; }
+  .site-author-name { display: none !important; }
+  .daily-quote { color: #dedede; font-size: 14px; line-height: 1.8; margin: 0 12px 16px; text-align: center; }
+  .daily-quote-source { display: block; color: #aaa; font-size: 12px; margin-top: 4px; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var quotes = [
+    ['学而时习之，不亦说乎？', '《论语·学而》'],
+    ['温故而知新，可以为师矣。', '《论语·为政》'],
+    ['学而不思则罔，思而不学则殆。', '《论语·为政》'],
+    ['知之为知之，不知为不知，是知也。', '《论语·为政》'],
+    ['敏而好学，不耻下问。', '《论语·公冶长》'],
+    ['三人行，必有我师焉。', '《论语·述而》'],
+    ['知之者不如好之者，好之者不如乐之者。', '《论语·雍也》']
+  ];
+  var author = document.querySelector('.site-author-name');
+  if (!author) return;
+  var day = Math.floor((Date.now() + 8 * 60 * 60 * 1000) / 86400000);
+  var quote = quotes[day % quotes.length];
+  var box = document.createElement('div');
+  box.className = 'daily-quote';
+  box.textContent = quote[0];
+  var source = document.createElement('span');
+  source.className = 'daily-quote-source';
+  source.textContent = '— ' + quote[1];
+  box.appendChild(source);
+  author.insertAdjacentElement('afterend', box);
+});
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">我的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">John Doe</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">5</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knovane.github.io/2026/11/27/What%20is%20generative%20AI/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="John Doe">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的博客">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="What is Generative AI | 我的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          What is Generative AI
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-27 23:06:55 / 修改时间：23:08:16" itemprop="dateCreated datePublished" datetime="2026-11-27T23:06:55+08:00">2026-11-27</time>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>欢迎来到我们对生成式AI的探索。在这个视频中，我们将深入探讨生成式AI究竟是什么、它在底层是如何运作的，以及使这些系统成为可能的技术突破。您可能每天都在与生成式AI互动，却并不完全理解幕后发生的事情。让我们来改变这一点。</p>
+<p>生成式AI指的是能够创造新内容而不仅仅是分析现有数据的人工智能系统。例如，传统AI可能会根据模式将电子邮件分类为垃圾邮件或非垃圾邮件，而生成式AI则可以为您撰写一封全新的电子邮件。第一种方法是分析和分类。第二种方法是创造出以前不存在的东西。这代表了AI能力的根本性转变。大型语言模型（Large language models，即LLM），比如Anthropic的Claude模型，是生成式AI的一种突出类型。之所以称为语言模型，是因为它们经过训练来预测和生成人类语言；之所以称为”大型”，是因为它们包含数十亿个参数——决定模型如何处理信息的数学值，有点类似于您大脑中的突触连接。</p>
+<p>通往今天生成式AI的道路并非一蹴而就。它涉及三项关键发展在恰当的时机汇聚在一起。首先，算法和架构上的突破从根本上改变了AI系统的学习方式。虽然神经网络作为一个概念已经存在了几十年，但2017年transformer架构的出现是一个改变游戏规则的发展。这种架构擅长处理文本序列，同时在长段落中保持词语之间的关系，这对于在上下文中理解语言至关重要。其次，数字数据的爆炸式增长为训练提供了必不可少的原材料。像Claude这样的现代LLM从网站、代码仓库以及其他代表人类知识和交流的文本等多样化来源中学习。这片广阔的信息织锦帮助模型对语言和概念都形成了广泛而细致的理解。第三，计算能力的大幅提升使得在所有这些数据上训练这些复杂模型成为可能。专用硬件，如GPU（图形处理单元）和TPU（张量处理单元），以及通常被称为集群的分布式计算网络，使得几年前还不可能实现的处理成为现实。</p>
+<p>这三个因素的结合带来了一个重要发现，即所谓的缩放定律（scaling laws）。这些实证发现表明，随着模型规模的扩大、训练数据的增多以及计算能力的提升，模型的性能会以可预测的方式提升。更令人惊讶的是，研究人员发现，随着这些模型规模的扩大，全新的能力开始涌现——这些能力没有人明确编程实现，比如逐步推理解决问题，或以最少的指令适应新任务。</p>
+<p>让我们来一窥这些系统实际运作的内部机制。在初始训练（也称为预训练）期间，像Claude这样的LLM会分析数十亿个文本示例中的模式。想象一下阅读您能找到的每一个网站和每一段文字，不仅仅是为了吸收信息，而是为了理解词语、短语和概念之间的统计关系。在这个阶段，模型本质上构建了类似于语言和知识的复杂地图。这个预训练过程涉及向模型展示文本，并要求它预测接下来会出现什么。通过多次迭代，模型逐渐完善其预测，学习使语言连贯且有意义的模式。预训练之后，模型会经历称为微调的额外训练，在此过程中它们学习遵循指令、提供有帮助的回应，并且重要的是，避免生成有害内容。这通常涉及人类反馈以改进模型的表现，以及强化学习——利用奖励和惩罚来塑造模型的行为，使其在Anthropic模型的情况下变得更有帮助、更诚实、更无害。</p>
+<p>模型训练完成后，便会被部署供您与之互动。当您与Claude或其他LLM互动时，您提供的是一个提示（prompt），即模型读取的文本，然后模型会根据训练期间学到的模式继续生成内容。模型并不是从数据库中检索预先写好的答案。相反，它是在生成在统计上符合您所写内容的新文本。LLM一次能够考虑的信息量也存在实际限制，这被称为上下文窗口。可以将其视为AI的工作记忆。上下文窗口包括您的提示、AI的回应，以及您在对话中分享的任何其他信息。尽管AI公司持续扩大上下文窗口，以支持更长的上下文文档和对话，但这些限制提醒我们，这些系统并不具备对信息的无限访问权限，并且在没有网络搜索等专用工具的情况下，无法使用超出其当前上下文窗口的内容。</p>
+<p>综合来看，使现代生成式AI如此强大的三个特征包括：第一，它在训练期间处理海量信息的能力，使其能够学习语言和知识中复杂而细致的模式。第二，它的上下文学习（in-context learning）能力。LLM可以根据您提示中的指令或示例来适应新任务，而无需额外的训练。第三，源于规模的涌现能力。随着这些模型规模的扩大，它们发展出了并非被明确设计出来的能力，有时甚至会让其创造者感到惊讶。在下一个视频中，我们将探讨这些系统能做什么、不能做好什么，以及它们最常见或最有价值的应用。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/26/The%204D%20Framework%204D%20%E6%A1%86%E6%9E%B6/" rel="prev" title="The 4D Framework">
+                  <i class="fa fa-angle-left"></i> The 4D Framework
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/27/capabilities%20and%20limitations/" rel="next" title="Capabilities &amp; limitations">
+                  Capabilities & limitations <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
