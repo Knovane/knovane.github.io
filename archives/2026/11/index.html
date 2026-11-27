@@ -60,7 +60,37 @@
 
 
 
-<style>.site-meta .brand { display: none !important; }</style>
+<style>
+  .site-meta .brand { display: none !important; }
+  .site-author-name { display: none !important; }
+  .daily-quote { color: #dedede; font-size: 14px; line-height: 1.8; margin: 0 12px 16px; text-align: center; }
+  .daily-quote-source { display: block; color: #aaa; font-size: 12px; margin-top: 4px; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var quotes = [
+    ['学而时习之，不亦说乎？', '《论语·学而》'],
+    ['温故而知新，可以为师矣。', '《论语·为政》'],
+    ['学而不思则罔，思而不学则殆。', '《论语·为政》'],
+    ['知之为知之，不知为不知，是知也。', '《论语·为政》'],
+    ['敏而好学，不耻下问。', '《论语·公冶长》'],
+    ['三人行，必有我师焉。', '《论语·述而》'],
+    ['知之者不如好之者，好之者不如乐之者。', '《论语·雍也》']
+  ];
+  var author = document.querySelector('.site-author-name');
+  if (!author) return;
+  var day = Math.floor((Date.now() + 8 * 60 * 60 * 1000) / 86400000);
+  var quote = quotes[day % quotes.length];
+  var box = document.createElement('div');
+  box.className = 'daily-quote';
+  box.textContent = quote[0];
+  var source = document.createElement('span');
+  source.className = 'daily-quote-source';
+  source.textContent = '— ' + quote[1];
+  box.appendChild(source);
+  author.insertAdjacentElement('afterend', box);
+});
+</script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
